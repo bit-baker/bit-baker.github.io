@@ -101,6 +101,9 @@ function init() {
         skillsContainer.innerHTML = portfolioData.skills.map((s, i) => renderCard(s, 'skill', i)).join('');
     }
 
+    // Contact modal + resume button (all read from links.json)
+    if (portfolioData.links) renderContactLinks(portfolioData.links);
+
     // Render Footer Links
     const footerLinks = document.getElementById('footer-links');
     if (footerLinks && portfolioData.links) {
@@ -149,6 +152,30 @@ function init() {
 
 
 /**
+ * Fills the contact modal and the hero resume button from links.json
+ */
+function renderContactLinks(l) {
+    const setLink = (id, href) => {
+        const el = document.getElementById(id);
+        if (el && href) el.href = href;
+    };
+    const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el && text) el.textContent = text;
+    };
+
+    setLink('contact-email', `mailto:${l.email}`);
+    setText('contact-email-text', l.email);
+    setLink('contact-phone', `tel:${l.phone}`);
+    setText('contact-phone-text', l.phone_display || l.phone);
+    setLink('contact-linkedin', l.linkedin);
+    setLink('contact-github', l.github);
+    setLink('contact-medium', l.medium);
+    setLink('hero-resume-btn', l.resume);
+}
+
+
+/**
  * 3. CARD RENDERER
  * Creates the HTML for both Netflix tiles and Ranked Skills
  */
@@ -169,7 +196,8 @@ function renderCard(item, type, index = 0) {
     }
 
     const title = item.company || item.title;
-    const role = item.role || item.subtitle || item.title;
+    const baseRole = item.role || item.subtitle || item.title;
+    const role = item.context ? `${item.context} · ${baseRole}` : baseRole;
     const img = item.image || 'assets/images/default.png';
     const id = item.id || index;
 
@@ -230,7 +258,7 @@ function renderEpisodes(index) {
                 <div class="text-gray-500 font-netflix text-2xl w-8 text-center">${i + 1}</div>
                 
                 <div class="w-full md:w-48 aspect-video flex-shrink-0 overflow-hidden rounded relative shadow-lg">
-                    <img src="${ep.img}" class="w-full h-full object-cover" onerror="this.src='assets/images/default.png'">
+                    <img src="${ep.img}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='assets/images/default.png'">
                 </div>
                 
                 <div class="flex-1">
@@ -316,7 +344,7 @@ function openModal(type, id) {
     if (!data) return;
 
     const uiMap = {
-        'modal-img': { prop: 'src', val: data.image || 'assets/images/default.jpg' },
+        'modal-img': { prop: 'src', val: data.image || 'assets/images/default.png' },
         'modal-title': { prop: 'textContent', val: data.company || data.title },
         'modal-year': { prop: 'textContent', val: data.year || (data.start_date ? `${data.start_date} - ${data.end_date}` : "") },
         'modal-role': { prop: 'textContent', val: data.title || data.subtitle || data.role },
@@ -334,7 +362,7 @@ function openModal(type, id) {
     if (locEl) {
         locEl.innerHTML = type === 'certifications'
             ? `<span class="material-symbols-outlined text-[#46d369] align-middle text-xl">verified</span> Verified`
-            : (data.location || "");
+            : (data.location || data.context || "");
     }
 
     const descEl = document.getElementById('modal-desc');
@@ -430,5 +458,14 @@ function playFromBeginning() {
     }
 }
 
+// Footer year (set independently, so it shows even if content fails to load)
+function setCurrentYear() {
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+}
+
 // START THE ENGINE
-document.addEventListener('DOMContentLoaded', loadContent);
+document.addEventListener('DOMContentLoaded', () => {
+    setCurrentYear();
+    loadContent();
+});

@@ -3,6 +3,7 @@
     "id": "rag-app",
     "title": "Enterprise RAG Applications",
     "subtitle": "LLM-powered document intelligence",
+    "context": "Work (Veolia)",
     "tags": ["Python", "GCP", "LangChain", "LLMs"],
     "genres": ["Generative AI", "NLP", "Vector Databases"],
     "mood": "Intelligent • Conversational • Enterprise-Ready",
@@ -18,6 +19,7 @@
     "id": "genai-platform",
     "title": "Generative AI Platform",
     "subtitle": "Large Language Model Training & Serving",
+    "context": "Academic",
     "tags": ["Python", "SageMaker", "LLMs", "RLHF"],
     "genres": ["Generative AI", "RLHF", "Model Systems"],
     "mood": "Scalable • Optimized • Research-Driven",
@@ -33,6 +35,7 @@
     "id": "affective-state",
     "title": "Affective State Analysis",
     "subtitle": "User Engagement Recognition with VGG-16",
+    "context": "SUNY",
     "tags": ["Python", "VGG-16"],
     "genres": ["Computer Vision", "Deep Learning", "Affective Computing"],
     "mood": "Analytical • Perceptive • Human-Centered",
@@ -48,6 +51,7 @@
     "id": "marl-traffic",
     "title": "Multi-Agent RL for Traffic Control",
     "subtitle": "Smart City Traffic Optimization",
+    "context": "Research (SUNY)",
     "tags": ["Reinforcement Learning", "Multi-Agent", "SUMO"],
     "genres": ["Deep Reinforcement Learning", "Smart Cities", "Research"],
     "mood": "Strategic • Coordinated • Systems-Focused",
@@ -63,6 +67,7 @@
     "id": "voice-robotics",
     "title": "Voice-Activated Robotics Assistant",
     "subtitle": "Hands-Free Control for Boston Dynamics Spot",
+    "context": "Work (Veolia)",
     "tags": ["Python", "Voice", "Robotics", "LLMs"],
     "genres": ["Robotics", "Audio Processing", "Edge AI"],
     "mood": "Interactive • Low-Latency • Futuristic",
@@ -70,8 +75,23 @@
     "description": "Created a low-latency voice control system for robotics using on-device models and secure AI agents.",
     "details": [
       "Designed a wake-word activation system with noise suppression and echo cancellation to buffer audio and trigger speech recognition.",
-      "Streamed queries to an internal LLM agent and returned synthesized responses via text-to-speech, enabling natural language control of robots.",
-      "Awarded at a cross-functional hackathon for delivering a voice-controlled navigation system for the Boston Dynamics Spot robot."
+      "Streamed queries to an internal LLM agent and returned synthesized responses via text-to-speech, enabling natural language control of robots."
+    ]
+  },
+  {
+    "id": "data-quality",
+    "title": "Enterprise Data Quality Framework",
+    "subtitle": "Dataplex quality checks across 7 data lakes",
+    "context": "Work (Veolia)",
+    "tags": ["Dataplex", "BigQuery", "Dataflow"],
+    "genres": ["Data Quality", "Observability", "Data Governance"],
+    "mood": "Trustworthy • Automated • Measurable",
+    "image": "assets/images/default.png",
+    "description": "Led a data quality initiative that turned 'is this data right?' from a guess into something every team could see and measure.",
+    "details": [
+      "Rolled out Dataplex data quality checks across 7 enterprise data lakes, with automated SLA tracking so every dataset had a clear target to meet.",
+      "Built reusable incremental and dedup frameworks that new pipelines could plug into, instead of rebuilding the same checks each time.",
+      "Lifted dataset accuracy to 99.8%, and as part of the wider observability work, cut incident resolution time by 50%."
     ]
   }
 ]

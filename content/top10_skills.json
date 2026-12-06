@@ -2,17 +2,17 @@
   {
     "rank": 1,
     "name": "Real-Time & Batch Data Pipelines",
-    "description": "Design and implement scalable streaming and batch data pipelines using BigQuery, Dataflow, Datastream and Pub/Sub to process 100+ TB/day workloads with millisecond latency."
+    "description": "Design and implement scalable streaming and batch data pipelines using BigQuery, Dataflow, Datastream and Pub/Sub to process 100+ TB/day workloads, with data available in under 5 minutes on a sub-5-minute SLA."
   },
   {
     "rank": 2,
     "name": "Cloud Architecture & Cost Optimization",
-    "description": "Architect distributed data platforms on GCP, AWS and Azure, leveraging managed services and infrastructure as code. Optimize performance and cost, cutting cloud spend by up to 80%."
+    "description": "Architect distributed data platforms on GCP, AWS and Azure, leveraging managed services and infrastructure as code. Optimize performance and cost, such as cutting data quality compute overhead by 80% by moving observability checks to Dataplex."
   },
   {
     "rank": 3,
     "name": "Data Warehousing & Modeling",
-    "description": "Build governed data warehouses and dimensional models using BigQuery and dbt; implement CDC, API and SFTP ingestion patterns and maintain 1,000+ production tables."
+    "description": "Build governed data warehouses and dimensional models using BigQuery and dbt; implement CDC, API and SFTP ingestion for 250+ data sources across 6 business domains (50+ enterprise systems and 200+ site-level databases, and growing) and maintain 1,000+ production tables."
   },
   {
     "rank": 4,
@@ -32,7 +32,7 @@
   {
     "rank": 7,
     "name": "Backend Engineering & Microservices",
-    "description": "Develop high-throughput backend services and microservices using Python, Java, FastAPI and Spring Boot. Apply concurrency and multithreading to support 5K+ concurrent requests with sub-200 ms latency."
+    "description": "Develop high-throughput backend services and microservices using Python, Java, FastAPI and Spring Boot. Apply concurrency and multithreading for scale, including Spring Boot microservices at Kaiser Permanente that supported 5K+ concurrent requests with sub-200 ms latency."
   },
   {
     "rank": 8,
@@ -41,8 +41,8 @@
   },
   {
     "rank": 9,
-    "name": "Data Visualization & Analytics",
-    "description": "Create insightful dashboards and visualizations with Looker, Tableau, Power BI and Python libraries (Matplotlib, Seaborn) to communicate data stories effectively."
+    "name": "Technical Leadership",
+    "description": "Lead data engineers from first conversation to production: turning business requirements into scoped work, owning the architecture call for each use case, and using code review to raise the bar. Earlier, led a backend team at Kaiser Permanente, setting coding standards and CI/CD practices."
   },
   {
     "rank": 10,
