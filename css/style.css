@@ -130,6 +130,8 @@ body {
     justify-content: center;
     animation: fadeOutIntro 0.5s ease-out 3s forwards;
     pointer-events: none;
+    /* The intro text zooms to 4x; clip it so it never widens the page */
+    overflow: hidden;
 }
 
 .netflix-intro-text {
@@ -339,17 +341,29 @@ header .absolute.inset-0 {
 }
 
 
+/* No overflow here: the modal overlay (#seasons-modal) is the scroller, and an
+   overflow value on this box stopped the "Episodes" bar from sticking */
 #seasons-content {
     position: relative;
-    scroll-behavior: smooth;
-    overflow-y: auto;
-    scroll-padding-top: 160px;
 }
 
+/* Keep the pinned "Episodes" bar above the episode rows (rows are z-index 25) */
+#seasons-content > .sticky {
+    z-index: 30;
+}
+
+/* Keep the rounded top corners now that #seasons-content no longer clips */
+#seasons-content > div:first-child {
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+    overflow: hidden;
+}
+
+/* Rows scroll normally (they never actually stuck before; sticking now would
+   slide them under the "Episodes" bar) */
 .episode-row {
     display: flex;
-    position: sticky;
-    top: 80px;
+    position: relative;
     z-index: 25;
     background-color: #181818;
     border-bottom: 1px solid transparent;
@@ -663,8 +677,22 @@ header .absolute.inset-0 {
 
 /* Spore Randomization Check */
 #spore-layer {
-    width: 100vw;
+    /* 100%, not 100vw: 100vw includes the scrollbar and caused a horizontal scrollbar */
+    width: 100%;
     left: 0;
+}
+
+@media (max-width: 767px) {
+    /* Phones: let the hero taglines wrap instead of widening the page */
+    .hero-logline-group {
+        width: auto;
+        max-width: 100%;
+    }
+
+    /* Phones: the "Episodes" bar wraps to ~340px tall, too much to pin on screen */
+    #seasons-content > .sticky {
+        position: relative;
+    }
 }
 
 /* Metadata Text Polish */
@@ -731,10 +759,86 @@ header .absolute.inset-0 {
 }
 
 
-.top-10-item:hover span {
+/* Rank number only (direct child), so spans inside the card are not outlined */
+.top-10-item:hover > span,
+.top-10-item.is-linked:focus-visible > span {
     -webkit-text-stroke: 2px #E50914 !important;
     /* Glow the number red */
     opacity: 1 !important;
+}
+
+
+/* --- CLICKABLE SKILL CARDS (open My Story at the linked episode) --- */
+.top-10-item.is-linked {
+    cursor: pointer;
+}
+
+.top-10-item.is-linked:focus {
+    outline: none;
+}
+
+.top-10-item.is-linked:focus-visible .top-10-card {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    transform: translateY(-8px) translateX(5px);
+}
+
+/* Poster-style skill card: text sits at the bottom, over the fade */
+.top-10-card.has-image {
+    justify-content: flex-end;
+    background: #000;
+}
+
+.top-10-item.is-linked .top-10-card.has-image {
+    padding-bottom: 2rem;
+}
+
+/* "See it in action" hint */
+.see-it-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.5rem;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+}
+
+.see-it-hint .material-symbols-outlined {
+    font-size: 14px;
+    color: #E50914;
+}
+
+.top-10-item.is-linked:hover .see-it-hint,
+.top-10-item.is-linked:focus-visible .see-it-hint {
+    opacity: 1;
+    transform: none;
+}
+
+/* Touch screens have no hover: keep the hint visible, slightly dimmed */
+@media (hover: none) {
+    .top-10-item.is-linked .see-it-hint {
+        opacity: 0.8;
+        transform: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .see-it-hint {
+        font-size: 10px;
+    }
 }
 
 

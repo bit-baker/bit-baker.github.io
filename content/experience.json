@@ -2,27 +2,31 @@
   {
     "id": "veolia",
     "company": "Veolia North America",
-    "title": "Data Engineer & Technical Lead - Data/AI Platform",
+    "title": "Data Engineer & Interim Technical Lead – Data/AI Platform",
     "location": "New Jersey, USA",
     "start_date": "June 2023",
     "end_date": "Present",
     "image": "assets/images/exp_veolia.png", 
    "genres": ["Data & AI Platforms", "Infrastructure", "Cloud Architecture", "Distributed Systems", "Data Governance", "Big Data", "Analytics Engineering"],
     "mood": "Scalable • Mission-Critical • Platform-Led",
-    "tags": ["GCP", "dbt", "Bigquery", "Python", "SQL"],
+    "tags": ["GCP", "dbt", "BigQuery", "Pub/Sub", "Dataflow", "Terraform", "Python", "SQL"],
     "bullets":  [
-    "Stepped up as Interim Technical Lead to direct engineering strategy and execution across 6 business units, defining platform architecture, governance, and strict operational SLAs.",
-    "Architected streaming and batch data architectures (Datastream, Dataflow, BigQuery, dbt) processing 100+ TB/day across 1,000+ production tables, reducing data latency from days to seconds and cutting query latency by 40%.",
-    "Architected and deployed an enterprise dbt semantic layer and canonical models, eliminating metric drift across Looker and Power BI reporting suites while establishing single-source-of-truth governance.",
-    "Engineered standardized ingestion frameworks (CDC, API, SFTP) for 150+ sources and built an automated FastAPI Access Platform, cutting policy provisioning from 2 days to under 2 seconds.",
-    "Built comprehensive data observability layers (Dataplex, automated testing, SLA tracking) and cost-attribution controls, boosting overall data accuracy to 99.8% and lowering cloud spend by up to 80%.",
+    "Lead a team of data engineers across 6 enterprise business units: setting architectural direction, scoping complex analytical requirements and SLAs, and managing team bandwidth so projects move through each phase on time.",
+    "Architected streaming and batch data architectures (Datastream, Dataflow, Pub/Sub, BigQuery, dbt) moving 100+ TB/day across 1,000+ production tables, bringing data availability down from days to under 5 minutes on a sub-5-minute SLA.",
+    "Built a real-time ingestion pipeline from AWS Kinesis into GCP Pub/Sub and Dataflow, where attribute-based routing lets one shared stream carry many facilities and tables, all managed with Terraform across dev, UAT and prod.",
+    "Shaped the warehouse around Medallion layers and Star Schema models in BigQuery and dbt, lifting query performance by 40%.",
+    "Contributed to a dbt semantic layer powering Looker and Power BI dashboards, giving teams one consistent source for key metrics.",
+    "Engineered standardized ingestion frameworks (CDC, API, SFTP) for 250+ data sources across 6 business domains: 50+ enterprise systems and 200+ site-level databases, and growing.",
+    "Built a self-service FastAPI Access Platform for 200+ analysts and data scientists, letting data owners grant access directly: what took 2 days of ticket review now takes under 2 seconds, and the app itself responds in milliseconds.",
+    "Built data observability layers (Dataplex, automated testing, SLA tracking) and cost-attribution controls, raising data accuracy to 99.8% and cutting data quality compute overhead by 80% by moving observability checks to Dataplex.",
+    "Designed FastAPI model-serving services that handle 5K+ concurrent requests while keeping responses under 200 ms.",
     "Deployed enterprise ML & GenAI systems—including Document AI processing 10K+ monthly invoices with 98% accuracy (75% time reduction) and an edge TFLite/Whisper voice interaction platform for secure AI agents."
   ]
   },
   {
     "id": "suny",
     "company": "University at Buffalo, SUNY",
-    "title": "Machine Learning Researcher",
+    "title": "Machine Learning Researcher & Graduate Teaching Assistant",
     "location": "Buffalo, NY, USA",
     "start_date": "February 2022",
     "end_date": "June 2023",
@@ -37,18 +41,19 @@
   }, 
   {
     "id": "kaiser",
-    "company": "Kaiser Permanente",
-    "title": "Software Engineer",
+    "company": "Kaiser Permanente (TCS)",
+    "title": "Software Engineer – Data & Backend Platforms",
     "location": "Hyderabad, India",
     "start_date": "June 2019",
     "end_date": "August 2021",
     "image": "assets/images/exp_kaiser.png",
-    "tags": ["Python", "Java", "SQL"],
+    "tags": ["Python", "Java", "Spring Boot", "SQL"],
     "genres": ["Healthcare IT", "Backend Systems", "Distributed Systems"],
     "mood": "Reliable • Automated • Enterprise-Grade",
     "bullets": [
       "Built batch and backend microservices to automate SOP workflows, reducing manual effort by 90% and saving over 100 engineering hours per month through optimized SQL pipelines and service orchestration.",
       "Implemented concurrency and multithreading strategies that increased service throughput from 500 to 1,100 TPS (+120%) and reduced batch execution time by 50%. Integrated Python-based ML models into production systems supporting real-time clinical decision workflows.",
+      "Built Spring Boot microservices that held up under 5K+ concurrent requests while keeping response times under 200 ms.",
       "Led backend engineering initiatives by defining coding standards, reviewing system designs, and establishing best practices for scalable services, contributing to production-grade platforms that supported physicians and clinical operations."
     ]
   }

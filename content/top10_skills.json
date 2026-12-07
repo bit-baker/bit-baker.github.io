@@ -1,51 +1,71 @@
 [
   {
     "rank": 1,
+    "story": { "season": "8", "episode": "1" },
+    "image": "",
     "name": "Real-Time & Batch Data Pipelines",
-    "description": "Design and implement scalable streaming and batch data pipelines using BigQuery, Dataflow, Datastream and Pub/Sub to process 100+ TB/day workloads with millisecond latency."
+    "description": "Design and implement scalable streaming and batch data pipelines using BigQuery, Dataflow, Datastream and Pub/Sub to process 100+ TB/day workloads, with data available in under 5 minutes on a sub-5-minute SLA."
   },
   {
     "rank": 2,
+    "story": { "season": "8", "episode": "2" },
+    "image": "",
     "name": "Cloud Architecture & Cost Optimization",
-    "description": "Architect distributed data platforms on GCP, AWS and Azure, leveraging managed services and infrastructure as code. Optimize performance and cost, cutting cloud spend by up to 80%."
+    "description": "Architect distributed data platforms on GCP, AWS and Azure, leveraging managed services and infrastructure as code. Optimize performance and cost, such as cutting data quality compute overhead by 80% by moving observability checks to Dataplex."
   },
   {
     "rank": 3,
+    "story": { "season": "7", "episode": "4" },
+    "image": "",
     "name": "Data Warehousing & Modeling",
-    "description": "Build governed data warehouses and dimensional models using BigQuery and dbt; implement CDC, API and SFTP ingestion patterns and maintain 1,000+ production tables."
+    "description": "Build governed data warehouses and dimensional models using BigQuery and dbt; implement CDC, API and SFTP ingestion for 250+ data sources across 6 business domains (50+ enterprise systems and 200+ site-level databases, and growing) and maintain 1,000+ production tables."
   },
   {
     "rank": 4,
+    "story": { "season": "5", "episode": "1" },
+    "image": "",
     "name": "Machine Learning & Generative AI",
     "description": "Develop and deploy ML models including LLMs, RAG pipelines, CNN/RNN, XGBoost and reinforcement learning. Apply RLHF and ZeRO optimization to improve model alignment and reduce compute costs."
   },
   {
     "rank": 5,
+    "story": { "season": "7", "episode": "5" },
+    "image": "",
     "name": "MLOps & ML Infrastructure",
     "description": "Set up end-to-end ML pipelines with Vertex AI, SageMaker, Feature Stores and CI/CD, enabling reproducible training, serving and experimentation."
   },
   {
     "rank": 6,
+    "story": { "season": "7", "episode": "2" },
+    "image": "",
     "name": "Data Governance, Quality & Observability",
     "description": "Implement robust data governance, IAM, row-level security and taxonomies. Design data quality and observability frameworks that boost dataset accuracy to 99.8% and cut incident resolution time by 50%."
   },
   {
     "rank": 7,
+    "story": { "season": "2", "episode": "2" },
+    "image": "",
     "name": "Backend Engineering & Microservices",
-    "description": "Develop high-throughput backend services and microservices using Python, Java, FastAPI and Spring Boot. Apply concurrency and multithreading to support 5K+ concurrent requests with sub-200 ms latency."
+    "description": "Develop high-throughput backend services and microservices using Python, Java, FastAPI and Spring Boot. Apply concurrency and multithreading for scale: both the FastAPI model-serving services at Veolia and the Spring Boot microservices at Kaiser Permanente handle 5K+ concurrent requests with sub-200 ms latency."
   },
   {
     "rank": 8,
+    "story": { "season": "6", "episode": "3" },
+    "image": "",
     "name": "DevOps & Infrastructure",
     "description": "Use Docker, Terraform, GitLab CI/CD and Prefect to provision, deploy and orchestrate data and ML infrastructure across environments."
   },
   {
     "rank": 9,
-    "name": "Data Visualization & Analytics",
-    "description": "Create insightful dashboards and visualizations with Looker, Tableau, Power BI and Python libraries (Matplotlib, Seaborn) to communicate data stories effectively."
+    "story": { "season": "8", "episode": "3" },
+    "image": "",
+    "name": "Technical Leadership",
+    "description": "Lead data engineers from first conversation to production: turning business requirements into scoped work, owning the architecture call for each use case, and using code review to raise the bar. Earlier, led a backend team at Kaiser Permanente, setting coding standards and CI/CD practices."
   },
   {
     "rank": 10,
+    "story": { "season": "4", "episode": "2" },
+    "image": "",
     "name": "Research & Innovation",
     "description": "Explore cutting-edge AI techniques including multi-agent reinforcement learning, fairness in AI, affective state analysis and robotics, translating research into production solutions."
   }

@@ -158,12 +158,12 @@
     "summary": "Leading without a title teaches you everything titles can't - how to listen better, explain clearer, and help others win before you do.",
     "episodes": [
       {
-        "title": "Three Hundred Minds, One Calm Engineer",
+        "title": "200+ Minds, One Calm Engineer",
         "id": "1",
         "img": "assets/images/episodes/s4/e1.png",
         "log_line": "Teaching at scale changes how you lead forever.",
         "bullets": [
-          "Led labs, workshops, and Q&A sessions in machine learning and reinforcement learning for large student groups.",
+          "Led labs, workshops, and Q&A sessions in machine learning and reinforcement learning for 200+ graduate students.",
           "Became the bridge between complex theory and practical confidence.",
           "Learned to lead rooms without raising my voice - just by being clear."
         ],
@@ -347,11 +347,11 @@
         "title": "The Language of Metrics",
         "id": "4",
         "img": "assets/images/episodes/s7/e4.png",
-        "log_line": "When everyone measures differently, nobody agrees. I fixed the language.",
+        "log_line": "When everyone measures differently, nobody agrees. I helped build a shared language.",
         "bullets": [
-          "Architected an enterprise self-service semantic layer using dbt and BigQuery, defining single-source-of-truth canonical metrics.",
-          "Eliminated metric drift across executive reporting tools, delivering sub-5 minute dashboard availability in Looker and Power BI.",
-          "Engineered an automated FastAPI access platform, cutting policy-based provisioning turnaround from 2 days to under 2 seconds."
+          "Contributed to a dbt semantic layer on BigQuery, so Looker and Power BI dashboards could all draw on one consistent source for key metrics.",
+          "Kept executive dashboards in Looker and Power BI fresh, with new data landing in under 5 minutes.",
+          "Built a self-service access platform for 200+ analysts and data scientists: instead of waiting 2 days on ticket review, data owners now grant access directly in under 2 seconds, and the app itself answers in milliseconds."
         ],
         "reflection": "A platform is only as strong as the trust people place in its numbers and security."
       },
@@ -405,5 +405,62 @@
         "reflection": "Senior leadership is less about writing every line of code and more about architecting clarity—aligning stakeholders, empowering the team, and keeping the big picture in focus."
       }
     ]
-  }
+  },
+  {
+  "season": "Season 8",
+  "year": "2026",
+  "id": "8",
+  "title": "Building While Leading",
+  "theme": "Hands on the code, eyes on the team",
+  "summary": "This season, the job grew in two directions at once. I built the hardest systems of my career and started leading the people who build them, and learned that neither one works without the other.",
+  "episodes": [
+    {
+      "title": "The Speed Layer",
+      "id": "1",
+      "img": "assets/images/episodes/s8/e1.jpg",
+      "log_line": "The business wanted live dashboards. The data was terabytes a day. Batch wasn't going to cut it.",
+      "bullets": [
+        "Turned a nightly batch platform into live reporting by adding a real-time speed layer on GCP (Pub/Sub, Dataflow, BigQuery).",
+        "Delivered real-time data from a terabyte-scale daily source.",
+        "Cut the data scanned per query by more than 95%, keeping live reporting fast and affordable."
+      ],
+      "reflection": "Real-time isn't about going faster everywhere. It's about knowing exactly which data has to be fast."
+    },
+    {
+      "title": "One Stream, Many Sources",
+      "id": "2",
+      "img": "assets/images/episodes/s8/e2.jpg",
+      "log_line": "One stream. Many sources. Zero confusion.",
+      "bullets": [
+        "Built a cross-cloud, real-time ingestion pipeline from AWS into GCP (Kinesis to Pub/Sub and Dataflow).",
+        "Designed message routing so a single shared stream could carry data for multiple sources and tables, each landing in the right place.",
+        "Managed the infrastructure as code with Terraform across all environments."
+      ],
+      "reflection": "Good architecture isn't about adding more streams. It's about making one stream smart enough."
+    },
+    {
+      "title": "Leading Without the Title",
+      "id": "3",
+      "img": "assets/images/episodes/s8/e3.jpg",
+      "log_line": "Suddenly, my roadmap had people in it.",
+      "bullets": [
+        "Led a distributed team of data engineers across onsite and offshore, setting architectural direction and scoping requirements across 6 business units.",
+        "Owned delivery commitments to leadership and partner teams, pushing back on unrealistic timelines with clear scope, risks, and options.",
+        "Onboarded new engineers through a structured ramp-up, and used code reviews to share conventions so the team made safer calls on their own."
+      ],
+      "reflection": "A lead's real output is the people who don't need them anymore."
+    },
+    {
+      "title": "Recertified",
+      "id": "4",
+      "img": "assets/images/episodes/s8/e4.jpg",
+      "log_line": "Proving it again, on purpose.",
+      "bullets": [
+        "Renewed the Google Cloud Professional Data Engineer certification, now valid through 2027.",
+        "Kept expanding from data engineering toward machine learning and AI on Google Cloud."
+      ],
+      "reflection": "Growth isn't a one-time launch. It's a renewal you choose."
+    }
+  ]
+}
 ]
