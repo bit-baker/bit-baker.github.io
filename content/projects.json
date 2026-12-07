@@ -35,7 +35,7 @@
     "id": "affective-state",
     "title": "Affective State Analysis",
     "subtitle": "User Engagement Recognition with VGG-16",
-    "context": "SUNY",
+    "context": "Academic (SUNY)",
     "tags": ["Python", "VGG-16"],
     "genres": ["Computer Vision", "Deep Learning", "Affective Computing"],
     "mood": "Analytical • Perceptive • Human-Centered",

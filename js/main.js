@@ -181,16 +181,44 @@ function renderContactLinks(l) {
  */
 function renderCard(item, type, index = 0) {
     if (type === 'skill') {
+        const name = item.name || item.title;
+        const story = resolveStory(item.story);
+        const hasImage = Boolean(item.image);
+
+        // Clickable only when the linked episode exists
+        const linkAttrs = story
+            ? `role="button" tabindex="0"
+               aria-label="${name}: see it in action in ${story.seasonLabel}, Episode ${story.episodeNumber}"
+               onclick="openStoryAt('${story.seasonId}', '${story.episodeId}')"
+               onkeydown="handleSkillKey(event, '${story.seasonId}', '${story.episodeId}')"`
+            : '';
+
+        // Optional poster: image + the same bottom fade used on the other cards
+        const poster = hasImage
+            ? `<img src="${item.image}" alt="" loading="lazy" decoding="async"
+                    class="top-10-poster absolute inset-0 w-full h-full object-cover"
+                    onerror="skillPosterFailed(this)">
+               <div class="top-10-fade absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/80 to-transparent"></div>`
+            : '';
+
+        const hint = story
+            ? `<div class="see-it-hint" aria-hidden="true">
+                   <span class="material-symbols-outlined">play_arrow</span>See it in action
+               </div>`
+            : '';
+
         return `
-        <div class="top-10-item flex-none group relative flex items-center pr-4">
-            <span class="text-[12rem] font-bold leading-none text-transparent select-none opacity-70 z-0 transition-all duration-300" 
+        <div class="top-10-item flex-none group relative flex items-center pr-4 ${story ? 'is-linked' : ''}" ${linkAttrs}>
+            <span class="text-[12rem] font-bold leading-none text-transparent select-none opacity-70 z-0 transition-all duration-300"
                 style="-webkit-text-stroke: 2px #555; font-family: 'Bebas Neue';">
                 ${index + 1}
             </span>
-            <div class="top-10-card bg-[#222] w-32 h-48 md:w-36 md:h-52 rounded flex flex-col items-center justify-center p-3 text-center border border-[#333] -ml-6 z-10 relative transition-all duration-300">
-                <div class="font-bold text-white text-sm md:text-base uppercase tracking-tight leading-tight">
-                    ${item.name || item.title}
+            <div class="top-10-card ${hasImage ? 'has-image' : ''} bg-[#222] w-32 h-48 md:w-36 md:h-52 rounded flex flex-col items-center justify-center p-3 text-center border border-[#333] -ml-6 z-10 relative overflow-hidden transition-all duration-300">
+                ${poster}
+                <div class="relative z-10 font-bold text-white text-sm md:text-base uppercase tracking-tight leading-tight">
+                    ${name}
                 </div>
+                ${hint}
             </div>
         </div>`;
     }
@@ -257,8 +285,16 @@ function renderEpisodes(index) {
                 
                 <div class="text-gray-500 font-netflix text-2xl w-8 text-center">${i + 1}</div>
                 
-                <div class="w-full md:w-48 aspect-video flex-shrink-0 overflow-hidden rounded relative shadow-lg">
-                    <img src="${ep.img}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='assets/images/default.png'">
+                <div class="w-full md:w-56 aspect-[3/2] flex-shrink-0 overflow-hidden rounded-lg relative shadow-lg bg-[#222]">
+                    <img
+                        src="${ep.img}"
+                        alt="${ep.title}"
+                        class="absolute inset-0 w-full h-full"
+                        style="object-fit: fill;"
+                        loading="lazy"
+                        decoding="async"
+                        onerror="this.onerror=null;this.src='assets/images/default.png'"
+                    >
                 </div>
                 
                 <div class="flex-1">
@@ -302,15 +338,130 @@ function renderEpisodes(index) {
 
 
 
+/**
+ * SKILL -> EPISODE LINKS
+ * story = { season: "<season id>", episode: "<episode id>" } from top10_skills.json
+ */
+function resolveStory(story) {
+    const seasons = portfolioData.episodesData || [];
+    if (!story) return null;
+
+    const seasonIndex = seasons.findIndex(s => String(s.id) === String(story.season));
+    if (seasonIndex < 0) return null;
+
+    const episodes = seasons[seasonIndex].episodes || [];
+    const episodeIndex = episodes.findIndex(e => String(e.id) === String(story.episode));
+    if (episodeIndex < 0) return null;
+
+    return {
+        seasonId: String(story.season),
+        episodeId: String(story.episode),
+        seasonIndex,
+        episodeIndex,
+        seasonLabel: seasons[seasonIndex].season,
+        episodeNumber: episodeIndex + 1
+    };
+}
+
+// Opens "My Story" at a specific season + episode, expanded and scrolled into view
+function openStoryAt(seasonId, episodeId) {
+    const story = resolveStory({ season: seasonId, episode: episodeId });
+    if (!story) return;
+
+    const selector = document.getElementById('season-selector');
+    if (selector) selector.value = story.seasonIndex;
+    renderEpisodes(story.seasonIndex);
+
+    toggleModal('seasons-modal', true);
+
+    // Wait for the modal's open animation before measuring positions
+    toggleEpisodeDetail(`detail-${story.seasonIndex}-${story.episodeIndex}`, 350);
+}
+
+function handleSkillKey(event, seasonId, episodeId) {
+    if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openStoryAt(seasonId, episodeId);
+    }
+}
+
+// If a skill poster fails to load, fall back to the plain card style
+function skillPosterFailed(img) {
+    const card = img.closest('.top-10-card');
+    if (card) {
+        card.classList.remove('has-image');
+        const fade = card.querySelector('.top-10-fade');
+        if (fade) fade.remove();
+    }
+    img.remove();
+}
+
+
+/**
+ * SHARED EPISODE SCROLL
+ * Finds the element that really scrolls (the modal overlay, not #seasons-content,
+ * which has no height limit) and brings the episode to the top, below the
+ * "Episodes" bar if that bar is actually sticking.
+ */
+function getScrollParent(el) {
+    let node = el.parentElement;
+    while (node && node !== document.body) {
+        const overflowY = getComputedStyle(node).overflowY;
+        if ((overflowY === 'auto' || overflowY === 'scroll') && node.scrollHeight > node.clientHeight + 1) {
+            return node;
+        }
+        node = node.parentElement;
+    }
+    return document.scrollingElement;
+}
+
+// Nearest ancestor that clips overflow: that's the box a sticky element sticks within
+function getOverflowParent(el) {
+    let node = el.parentElement;
+    while (node && node !== document.body) {
+        if (getComputedStyle(node).overflowY !== 'visible') return node;
+        node = node.parentElement;
+    }
+    return document.scrollingElement;
+}
+
+function scrollEpisodeIntoView(detailId, delay = 300) {
+    const row = document.getElementById(`row-${detailId}`);
+    // Measure the (non-sticky) group, not the sticky row itself
+    const group = row ? (row.closest('.episode-group') || row) : null;
+    if (!group) return;
+
+    const scrollToGroup = () => {
+        const scroller = getScrollParent(group);
+        const bar = document.querySelector('#seasons-content > .sticky');
+        const barSticks = bar
+            && getComputedStyle(bar).position === 'sticky'
+            && getOverflowParent(bar) === scroller;
+        const offset = (barSticks ? bar.offsetHeight : 0) + 12;
+
+        const scrollerTop = scroller === document.scrollingElement ? 0 : scroller.getBoundingClientRect().top;
+        const delta = group.getBoundingClientRect().top - scrollerTop - offset;
+
+        if (Math.abs(delta) > 4) {
+            scroller.scrollTo({ top: Math.max(0, scroller.scrollTop + delta), behavior: 'smooth' });
+        }
+    };
+
+    setTimeout(() => {
+        scrollToGroup();
+        // Correct once the expand/collapse animation (0.6s) has settled
+        setTimeout(scrollToGroup, 450);
+    }, delay);
+}
+
 // Helper to toggle the block
-function toggleEpisodeDetail(id) {
+function toggleEpisodeDetail(id, scrollDelay = 300) {
     const detail = document.getElementById(id);
     const row = document.getElementById(`row-${id}`);
-    const modalContent = document.getElementById('seasons-content');
     const allDetails = document.querySelectorAll('.episode-detail-container');
     const allRows = document.querySelectorAll('.episode-row');
 
-    if (!detail || !row || !modalContent) return;
+    if (!detail || !row) return;
 
     const isOpening = !detail.classList.contains('active');
 
@@ -320,20 +471,7 @@ function toggleEpisodeDetail(id) {
     detail.classList.toggle('active');
     row.classList.toggle('is-active');
 
-    if (isOpening) {
-        setTimeout(() => {
-            const rowRect = row.getBoundingClientRect();
-            const containerRect = modalContent.getBoundingClientRect();
-            
-            // Calculate relative offset
-            const relativeOffset = rowRect.top - containerRect.top + modalContent.scrollTop;
-
-            modalContent.scrollTo({
-                top: relativeOffset - 80, 
-                behavior: 'smooth'
-            });
-        }, 300); 
-    }
+    if (isOpening) scrollEpisodeIntoView(id, scrollDelay);
 }
 
 /**
@@ -453,8 +591,8 @@ function playFromBeginning() {
         selector.value = 0; 
         renderEpisodes(0); 
 
-        const content = document.getElementById('seasons-content');
-        if (content) content.scrollTo({ top: 0, behavior: 'smooth' });
+        const list = document.getElementById('episodes-list');
+        if (list) getScrollParent(list).scrollTo({ top: 0, behavior: 'smooth' });
     }
 }
 

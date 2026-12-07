@@ -417,7 +417,7 @@
     {
       "title": "The Speed Layer",
       "id": "1",
-      "img": "assets/images/episodes/s8/e1.png",
+      "img": "assets/images/episodes/s8/e1.jpg",
       "log_line": "The business wanted live dashboards. The data was terabytes a day. Batch wasn't going to cut it.",
       "bullets": [
         "Turned a nightly batch platform into live reporting by adding a real-time speed layer on GCP (Pub/Sub, Dataflow, BigQuery).",
@@ -429,7 +429,7 @@
     {
       "title": "One Stream, Many Sources",
       "id": "2",
-      "img": "assets/images/episodes/s8/e2.png",
+      "img": "assets/images/episodes/s8/e2.jpg",
       "log_line": "One stream. Many sources. Zero confusion.",
       "bullets": [
         "Built a cross-cloud, real-time ingestion pipeline from AWS into GCP (Kinesis to Pub/Sub and Dataflow).",
@@ -441,7 +441,7 @@
     {
       "title": "Leading Without the Title",
       "id": "3",
-      "img": "assets/images/episodes/s8/e3.png",
+      "img": "assets/images/episodes/s8/e3.jpg",
       "log_line": "Suddenly, my roadmap had people in it.",
       "bullets": [
         "Led a distributed team of data engineers across onsite and offshore, setting architectural direction and scoping requirements across 6 business units.",
@@ -453,7 +453,7 @@
     {
       "title": "Recertified",
       "id": "4",
-      "img": "assets/images/episodes/s8/e4.png",
+      "img": "assets/images/episodes/s8/e4.jpg",
       "log_line": "Proving it again, on purpose.",
       "bullets": [
         "Renewed the Google Cloud Professional Data Engineer certification, now valid through 2027.",

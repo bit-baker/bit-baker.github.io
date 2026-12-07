@@ -19,6 +19,7 @@
     "Engineered standardized ingestion frameworks (CDC, API, SFTP) for 250+ data sources across 6 business domains: 50+ enterprise systems and 200+ site-level databases, and growing.",
     "Built a self-service FastAPI Access Platform for 200+ analysts and data scientists, letting data owners grant access directly: what took 2 days of ticket review now takes under 2 seconds, and the app itself responds in milliseconds.",
     "Built data observability layers (Dataplex, automated testing, SLA tracking) and cost-attribution controls, raising data accuracy to 99.8% and cutting data quality compute overhead by 80% by moving observability checks to Dataplex.",
+    "Designed FastAPI model-serving services that handle 5K+ concurrent requests while keeping responses under 200 ms.",
     "Deployed enterprise ML & GenAI systems—including Document AI processing 10K+ monthly invoices with 98% accuracy (75% time reduction) and an edge TFLite/Whisper voice interaction platform for secure AI agents."
   ]
   },
